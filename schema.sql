@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS entries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  value TEXT NOT NULL,
+  created_at TEXT DEFAULT (datetime('now'))
+);
