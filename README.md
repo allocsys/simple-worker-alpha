@@ -49,6 +49,18 @@ curl -X POST https://simple-worker-alpha.<your-subdomain>.workers.dev/save \
 curl https://simple-worker-alpha.<your-subdomain>.workers.dev/entries
 ```
 
+### Live example (deployed at promadagent)
+
+```bash
+# save your public IP
+curl -X POST https://simple-worker-alpha.promadagent.workers.dev/save \
+  -H "Content-Type: application/json" \
+  -d "{\"value\":\"$(curl -s ifconfig.me)\"}"
+
+# read entries back
+curl https://simple-worker-alpha.promadagent.workers.dev/entries
+```
+
 ## Local development
 
 ```bash
