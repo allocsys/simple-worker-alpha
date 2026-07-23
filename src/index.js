@@ -1,5 +1,23 @@
+// Ensures the "entries" table exists. Runs once per isolate (cheap, idempotent
+// thanks to IF NOT EXISTS) so a freshly auto-provisioned D1 database is ready
+// to use without any manual `wrangler d1 execute` / migrations step.
+let schemaReady = null;
+function ensureSchema(env) {
+  if (!schemaReady) {
+    schemaReady = env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS entries (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        value TEXT NOT NULL,
+        created_at TEXT DEFAULT (datetime('now'))
+      )`
+    ).run();
+  }
+  return schemaReady;
+}
+
 export default {
   async fetch(request, env) {
+    await ensureSchema(env);
     const url = new URL(request.url);
 
     // POST /save   body: raw text OR { "value": "some string" }
