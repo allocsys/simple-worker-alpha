@@ -7,6 +7,12 @@ compatibility_date = "2026-07-23"
 # Worker is deployed (works from `wrangler deploy` and from the
 # Cloudflare dashboard's Git integration too). See:
 # https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning
+#
+# The "entries" table itself is created lazily by the Worker at runtime
+# (see ensureSchema() in src/index.js), since `wrangler d1 migrations apply`
+# currently can't target an auto-provisioned database (no database_id gets
+# written back to this file). That means: import this repo, deploy, done --
+# no separate schema/migration step required.
 [[d1_databases]]
 binding = "DB"
 database_name = "simple-worker-alpha-db"
