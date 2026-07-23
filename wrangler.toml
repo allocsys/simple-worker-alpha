@@ -2,7 +2,11 @@ name = "simple-worker-alpha"
 main = "src/index.js"
 compatibility_date = "2026-07-23"
 
+# No database_id set on purpose: Wrangler will automatically provision
+# a new D1 database named "simple-worker-alpha-db" the first time this
+# Worker is deployed (works from `wrangler deploy` and from the
+# Cloudflare dashboard's Git integration too). See:
+# https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning
 [[d1_databases]]
 binding = "DB"
 database_name = "simple-worker-alpha-db"
-database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
