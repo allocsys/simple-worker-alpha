@@ -12,22 +12,24 @@ A minimal Cloudflare Worker that accepts a string over HTTP and saves it to a D1
 
 ## Setup
 
+This repo is zero-touch: import it into the Cloudflare dashboard (Workers & Pages → Create → Import a repository) and deploy. No manual D1 setup is needed.
+
+- `wrangler.toml` omits `database_id`, so Wrangler auto-provisions a new D1 database named `simple-worker-alpha-db` and binds it as `DB` on first deploy.
+- The Worker itself creates the `entries` table on first request (see `ensureSchema()` in `src/index.js`), so there's no separate migration step.
+
+If deploying from the CLI instead of the dashboard:
+
 ```bash
 npm install
-
-# create the D1 database
-npm run db:create
-# copy the printed database_id into wrangler.toml (database_id field)
-
-# create the table
-npm run db:migrate:remote
 
 # (optional) set a shared secret so only your server can POST
 npx wrangler secret put SAVE_TOKEN
 
-# deploy
+# deploy (auto-provisions the D1 database; table is created on first request)
 npm run deploy
 ```
+
+The `db:create` / `db:migrate:*` scripts are kept only as a manual fallback if you ever want an explicit, pre-populated database instead of relying on auto-provisioning + lazy table creation.
 
 ## Usage
 
