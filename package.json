@@ -10,6 +10,6 @@
     "db:migrate:remote": "wrangler d1 execute simple-worker-alpha-db --file=./schema.sql --remote"
   },
   "devDependencies": {
-    "wrangler": "^3.90.0"
+    "wrangler": "^4.113.0"
   }
 }
