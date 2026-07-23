@@ -1,0 +1,15 @@
+{
+  "name": "simple-worker-alpha",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create simple-worker-alpha-db",
+    "db:migrate:local": "wrangler d1 execute simple-worker-alpha-db --file=./schema.sql",
+    "db:migrate:remote": "wrangler d1 execute simple-worker-alpha-db --file=./schema.sql --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}
