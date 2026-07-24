@@ -5,11 +5,15 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "db:create": "wrangler d1 create simple-worker-alpha-db",
     "db:migrate:local": "wrangler d1 execute simple-worker-alpha-db --file=./schema.sql",
     "db:migrate:remote": "wrangler d1 execute simple-worker-alpha-db --file=./schema.sql --remote"
   },
   "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.18.6",
+    "vitest": "^4.1.0",
     "wrangler": "^4.113.0"
   }
 }
