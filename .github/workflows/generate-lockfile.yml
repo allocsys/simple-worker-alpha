@@ -1,10 +1,17 @@
 name: Generate lockfile
 
 on:
+  push:
+    paths:
+      - "package.json"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: generate-lockfile-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   generate:
@@ -12,6 +19,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -29,6 +38,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "chore: add/update package-lock.json"
+            git commit -m "chore: sync package-lock.json with package.json"
             git push
           fi
